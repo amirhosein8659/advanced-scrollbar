@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسکرول‌بار پیشرفته</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Tahoma', 'Vazirmatn', sans-serif;
+    background: #0f0f1a;
+    color: #e8e8f0;
+    line-height: 1.9;
+  }
+
+  /* ===== اسکرول‌بار سفارشی (Webkit: Chrome, Edge, Safari) ===== */
+  ::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #16162a;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff6ec4, #7873f5, #4adede);
+    border-radius: 10px;
+    border: 3px solid #16162a;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff8ed4, #948ef5, #6aeeee);
+    background-clip: padding-box;
+    border: 2px solid #16162a;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #16162a;
+  }
+
+  /* ===== اسکرول‌بار فایرفاکس ===== */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #7873f5 #16162a;
+  }
+
+  /* ===== نوار پیشرفت بالای صفحه ===== */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6ec4, #7873f5, #4adede);
+    z-index: 9999;
+    box-shadow: 0 0 10px rgba(120, 115, 245, 0.7);
+    transition: width 0.1s ease-out;
+  }
+
+  /* ===== درصد اسکرول (دایره گوشه صفحه) ===== */
+  #scroll-percent {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #16162a;
+    border: 2px solid #7873f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #4adede;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease;
+  }
+
+  #scroll-percent:hover {
+    transform: scale(1.1);
+  }
+
+  /* ===== استایل محتوای دمو ===== */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 30px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #ff6ec4, #7873f5, #4adede);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    color: #b8b8ff;
+    margin: 50px 0 15px;
+    font-size: 1.4rem;
+    border-right: 4px solid #7873f5;
+    padding-right: 14px;
+  }
+
+  p {
+    color: #c8c8d8;
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+
+  .section {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin: 40px 0;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.3);
+    border: 1px dashed rgba(120,115,245,0.3);
+  }
+</style>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+  <div id="scroll-percent">0%</div>
+
+  <div class="container">
+    <h1>اسکرول‌بار فوق پیشرفته</h1>
+    <p>برای دیدن جلوه اسکرول‌بار، صفحه رو به پایین اسکرول کن. هم نوار سمت اسکرول، هم نوار پیشرفت بالای صفحه و هم درصد گوشه پایین رو ببین.</p>
+
+    <div class="section">بخش اول</div>
+
+    <h2>بخش دوم</h2>
+    <p>این یک متن نمونه است که فقط برای پر کردن فضا و امکان اسکرول قرار داده شده. کد اسکرول‌بار در تگ style بالای فایل قابل مشاهده و کپی‌برداری است.</p>
+    <p>می‌تونی رنگ‌های گرادینت رو در متغیرهای linear-gradient تغییر بدی تا با رنگ‌بندی پروژه‌ات هماهنگ بشه.</p>
+
+    <div class="section">بخش سوم</div>
+
+    <h2>بخش چهارم</h2>
+    <p>توجه: این اسکرول‌بار سفارشی روی کروم، اج و سافاری به طور کامل کار می‌کند. فایرفاکس از scrollbar-width و scrollbar-color پشتیبانی می‌کند ولی گرادینت در فایرفاکس نمایش داده نمی‌شود (محدودیت خود مرورگر است).</p>
+
+    <div class="section">بخش پنجم</div>
+
+    <h2>پایان دمو</h2>
+    <p>به انتهای صفحه رسیدی! نوار پیشرفت بالا باید الان تقریبا کامل پر شده باشد.</p>
+  </div>
+
+<script>
+  const progressBar = document.getElementById('progress-bar');
+  const scrollPercent = document.getElementById('scroll-percent');
+
+  function updateScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    progressBar.style.width = percent + '%';
+    scrollPercent.textContent = Math.round(percent) + '%';
+  }
+
+  window.addEventListener('scroll', updateScroll);
+  window.addEventListener('resize', updateScroll);
+  updateScroll();
+</script>
+
+</body>
+</html>
